@@ -330,13 +330,34 @@
     }
     .day-note-title { font-weight: 600; margin-bottom: 2px; }
 
-    /* ─── Hotel Table Grouping ─── */
-    .schedule-row.hotel-group { border-bottom: 1px solid var(--border-light); }
-    .schedule-row.hotel-group-cont { border-bottom: 1px solid var(--border-light); }
-    .schedule-row.hotel-group-cont .schedule-time { border-top: 1px dashed var(--border-light); }
-    .schedule-row.hotel-group-last { }
-    .hotel-divider {
+    /* ─── Hotel Table ─── */
+    .hotel-header {
+      display: flex;
       border-bottom: 1px solid var(--border);
+      background: #FAFAFA;
+    }
+    .hotel-header span {
+      padding: 8px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-mid);
+      text-align: center;
+    }
+    .hotel-header .hh-date { width: 72px; flex-shrink: 0; border-right: 1px solid var(--border-light); }
+    .hotel-header .hh-name { flex: 1; text-align: left; padding-left: 16px; }
+    .hotel-header .hh-note { width: 72px; flex-shrink: 0; border-left: 1px solid var(--border-light); }
+    .schedule-note {
+      width: 72px;
+      flex-shrink: 0;
+      padding: 10px 8px;
+      font-size: 11px;
+      color: var(--text-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.4;
+      border-left: 1px solid var(--border-light);
     }
   </style>
 </head>
@@ -577,6 +598,11 @@
       <!-- Hotel Info -->
       <div class="section-label section-gap">숙소 정보</div>
       <div class="schedule-table">
+        <div class="hotel-header">
+          <span class="hh-date">날짜</span>
+          <span class="hh-name">숙소</span>
+          <span class="hh-note">비고</span>
+        </div>
         <div class="schedule-row">
           <div class="schedule-time">1/6<br>1/7</div>
           <div class="schedule-body">
@@ -586,6 +612,7 @@
             </div>
             <div class="schedule-desc">3200 W Twain Ave, Las Vegas, NV 89103</div>
           </div>
+          <div class="schedule-note"></div>
         </div>
         <div class="schedule-row">
           <div class="schedule-time">1/8</div>
@@ -596,6 +623,7 @@
             </div>
             <div class="schedule-desc">투어 제공</div>
           </div>
+          <div class="schedule-note"></div>
         </div>
         <div class="schedule-row">
           <div class="schedule-time">1/9</div>
@@ -606,6 +634,7 @@
             </div>
             <div class="schedule-desc">105 East Harmon Ave, The Strip, Las Vegas</div>
           </div>
+          <div class="schedule-note"></div>
         </div>
         <div class="schedule-row">
           <div class="schedule-time">1/10<br>1/11</div>
@@ -616,15 +645,18 @@
             </div>
             <div class="schedule-desc">251 S Olive St, Los Angeles</div>
           </div>
+          <div class="schedule-note"></div>
         </div>
         <div class="schedule-row">
           <div class="schedule-time">1/12<br>1/13</div>
           <div class="schedule-body">
             <div class="schedule-title-row">
-              <div class="schedule-title"></div>
+              <div class="schedule-title">Sheraton Gateway Los Angeles Hotel</div>
               <span class="schedule-tag stag-stay" style="background:#D4E6F1;color:var(--la);">LA</span>
             </div>
+            <div class="schedule-desc">6101 W Century Blvd, Los Angeles, CA 90045</div>
           </div>
+          <div class="schedule-note"></div>
         </div>
       </div>
     </div>
@@ -1110,7 +1142,7 @@
               <div class="schedule-title">호텔 체크아웃</div>
               <span class="schedule-tag stag-stay">숙소</span>
             </div>
-            <div class="schedule-desc">Omni Los Angeles Hotel</div>
+            <div class="schedule-desc">Sheraton Gateway Los Angeles Hotel</div>
           </div>
         </div>
         <div class="schedule-row">
