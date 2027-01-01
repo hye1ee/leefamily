@@ -115,48 +115,74 @@
     }
     .section-gap { margin-top: 24px; }
 
-    /* ─── Overview Grid ─── */
-    .overview-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
+    /* ─── Overview Table ─── */
+    .overview-table {
       border: 1px solid var(--border);
       border-radius: 8px;
       overflow: hidden;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
-    .overview-cell {
-      padding: 12px 6px;
-      text-align: center;
+    .overview-table::-webkit-scrollbar { display: none; }
+    .overview-inner {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      min-width: 0;
+    }
+    .overview-col {
+      border-right: 1px solid var(--border-light);
       cursor: pointer;
       transition: background 0.15s;
-      border-right: 1px solid var(--border-light);
-      border-bottom: 1px solid var(--border-light);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
     }
-    .overview-cell:nth-child(5n) { border-right: none; }
-    .overview-cell:nth-child(n+6) { border-bottom: none; }
-    .overview-cell:last-child { border-bottom: none; }
-    .overview-cell:active { background: #F5F5F5; }
-    .overview-cell-day {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--text-lighter);
-      line-height: 1;
+    .overview-col:last-child { border-right: none; }
+    .overview-col:active { background: #F5F5F5; }
+    .overview-col-header {
+      padding: 8px 6px;
+      text-align: center;
+      background: #FAFAFA;
+      border-bottom: 1px solid var(--border);
     }
-    .overview-cell-date {
-      font-size: 14px;
+    .overview-col-date {
+      font-size: 13px;
       font-weight: 700;
       color: var(--text);
       line-height: 1.2;
     }
-    .overview-cell-title {
-      font-size: 11px;
+    .overview-col-day {
+      font-size: 9px;
       font-weight: 500;
+      color: var(--text-lighter);
+      margin-top: 1px;
+    }
+    .overview-col-body {
+      padding: 8px 8px 10px;
+    }
+    .overview-col-tag {
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .overview-events {
+      list-style: none;
+      padding: 0;
+    }
+    .overview-events li {
+      font-size: 11px;
       color: var(--text-mid);
-      line-height: 1.3;
-      word-break: keep-all;
+      line-height: 1.4;
+      padding: 2px 0;
+      padding-left: 10px;
+      position: relative;
+    }
+    .overview-events li::before {
+      content: '·';
+      position: absolute;
+      left: 1px;
+      font-weight: 700;
+      color: var(--text-lighter);
+    }
+    .overview-row-break {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--border);
     }
 
     /* ─── Region Tags (Overview) ─── */
@@ -178,54 +204,39 @@
       border-radius: 8px;
       overflow: hidden;
     }
-    .flight-section-header {
-      background: #F5F5F5;
-      padding: 7px 12px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-mid);
-      border-bottom: 1px solid var(--border);
-      letter-spacing: 0.3px;
+    .flight-table .overview-inner {
+      grid-template-columns: repeat(2, 1fr);
     }
-    .flight-row {
+    .flight-events {
+      list-style: none;
+      padding: 0;
+    }
+    .flight-events li {
       display: flex;
-      align-items: stretch;
+      align-items: baseline;
+      font-size: 11px;
+      color: var(--text-mid);
+      line-height: 1.4;
+      padding: 3px 0;
       border-bottom: 1px solid var(--border-light);
     }
-    .flight-row:last-child { border-bottom: none; }
-    .flight-col-route {
-      width: 40%;
-      padding: 9px 12px;
-      font-size: 13px;
-      font-weight: 600;
+    .flight-events li:last-child { border-bottom: none; }
+    .flight-time {
+      width: 42px;
+      flex-shrink: 0;
+      font-weight: 700;
       color: var(--text);
-      border-right: 1px solid var(--border-light);
-      display: flex;
-      align-items: center;
-    }
-    .flight-col-time {
-      width: 32%;
-      padding: 9px 12px;
       font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-      border-right: 1px solid var(--border-light);
-      display: flex;
-      align-items: center;
     }
-    .flight-col-info {
-      width: 28%;
-      padding: 9px 12px;
-      font-size: 11px;
-      color: var(--text-light);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 1px;
+    .flight-desc {
+      flex: 1;
     }
-    .flight-info-code {
+    .flight-transfer {
+      color: var(--vegas);
       font-weight: 600;
-      color: var(--text-mid);
+    }
+    .flight-transfer .flight-time {
+      color: var(--vegas);
     }
 
     /* ─── Schedule Table (Daily) ─── */
@@ -378,113 +389,183 @@
       <!-- Flight Info -->
       <div class="section-label">비행기 정보 · Air Canada · 예약번호 BON8IJ</div>
       <div class="flight-table">
-        <div class="flight-section-header">출국 · 1월 6일 (수)</div>
-        <div class="flight-row">
-          <div class="flight-col-route">인천 → 밴쿠버</div>
-          <div class="flight-col-time">18:55 → 12:45</div>
-          <div class="flight-col-info">
-            <span class="flight-info-code">AC 64 · 9시간 50분</span>
-            <span>Boeing 787-9 · T1→TM</span>
+        <div class="overview-inner">
+          <div class="overview-col">
+            <div class="overview-col-header">
+              <div class="overview-col-date">출국</div>
+              <div class="overview-col-day">1/6 (수)</div>
+            </div>
+            <div class="overview-col-body">
+              <ul class="flight-events">
+                <li><span class="flight-time">18:55</span><span class="flight-desc">인천 T1 출발</span></li>
+                <li><span class="flight-time"></span><span class="flight-desc">AC 64 · 9시간 50분</span></li>
+                <li><span class="flight-time">12:45</span><span class="flight-desc">밴쿠버 TM 도착</span></li>
+                <li class="flight-transfer"><span class="flight-time"></span><span class="flight-desc">환승 1시간 55분 대기</span></li>
+                <li><span class="flight-time">14:40</span><span class="flight-desc">밴쿠버 TM 출발</span></li>
+                <li><span class="flight-time"></span><span class="flight-desc">AC 554 · 3시간 1분</span></li>
+                <li><span class="flight-time">16:41</span><span class="flight-desc">LA T6 도착</span></li>
+              </ul>
+            </div>
           </div>
-        </div>
-        <div class="flight-row">
-          <div class="flight-col-route">밴쿠버 환승</div>
-          <div class="flight-col-time">1시간 55분 대기</div>
-          <div class="flight-col-info">
-            <span class="flight-info-code">YVR 터미널 M</span>
-          </div>
-        </div>
-        <div class="flight-row">
-          <div class="flight-col-route">밴쿠버 → LA</div>
-          <div class="flight-col-time">14:40 → 16:41</div>
-          <div class="flight-col-info">
-            <span class="flight-info-code">AC 554 · 3시간 1분</span>
-            <span>A220-300 · TM→T6</span>
-          </div>
-        </div>
-        <div class="flight-section-header">귀국 · 1월 14일 (목)</div>
-        <div class="flight-row">
-          <div class="flight-col-route">LA → 밴쿠버</div>
-          <div class="flight-col-time">07:20 → 11:23</div>
-          <div class="flight-col-info">
-            <span class="flight-info-code">AC 551 · 3시간 3분</span>
-            <span>A321-200 · T6→TM</span>
-          </div>
-        </div>
-        <div class="flight-row">
-          <div class="flight-col-route">밴쿠버 환승</div>
-          <div class="flight-col-time">1시간 57분 대기</div>
-          <div class="flight-col-info">
-            <span class="flight-info-code">YVR 터미널 M</span>
-          </div>
-        </div>
-        <div class="flight-row">
-          <div class="flight-col-route">밴쿠버 → 인천</div>
-          <div class="flight-col-time">13:20 → 17:10+1</div>
-          <div class="flight-col-info">
-            <span class="flight-info-code">AC 63 · 11시간 50분</span>
-            <span>Boeing 787-9 · TM→T1</span>
+          <div class="overview-col" style="border-right:none;">
+            <div class="overview-col-header">
+              <div class="overview-col-date">귀국</div>
+              <div class="overview-col-day">1/14 (목)</div>
+            </div>
+            <div class="overview-col-body">
+              <ul class="flight-events">
+                <li><span class="flight-time">07:20</span><span class="flight-desc">LA T6 출발</span></li>
+                <li><span class="flight-time"></span><span class="flight-desc">AC 551 · 3시간 3분</span></li>
+                <li><span class="flight-time">11:23</span><span class="flight-desc">밴쿠버 TM 도착</span></li>
+                <li class="flight-transfer"><span class="flight-time"></span><span class="flight-desc">환승 1시간 57분 대기</span></li>
+                <li><span class="flight-time">13:20</span><span class="flight-desc">밴쿠버 TM 출발</span></li>
+                <li><span class="flight-time"></span><span class="flight-desc">AC 63 · 11시간 50분</span></li>
+                <li><span class="flight-time">17:10</span><span class="flight-desc">인천 T1 도착 (+1일)</span></li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- Schedule Overview -->
       <div class="section-label section-gap">일정 요약</div>
-      <div class="overview-grid">
-        <div class="overview-cell" onclick="switchTab('day1')">
-          <div class="overview-cell-day">Day 1</div>
-          <div class="overview-cell-date">1/6</div>
-          <span class="tag-region tag-vegas">Vegas</span>
-          <div class="overview-cell-title">LA 도착<br>Vegas 이동</div>
+      <div class="overview-table">
+        <div class="overview-inner">
+          <!-- Row 1 -->
+          <div class="overview-col" onclick="switchTab('day1')">
+            <div class="overview-col-header">
+              <div class="overview-col-date">1/6 수</div>
+              <div class="overview-col-day">Day 1</div>
+            </div>
+            <div class="overview-col-body">
+              <div class="overview-col-tag"><span class="tag-region tag-vegas">Vegas</span></div>
+              <ul class="overview-events">
+                <li>인천 출발</li>
+                <li>LA 도착</li>
+                <li>렌터카 픽업</li>
+                <li>Vegas 이동</li>
+              </ul>
+            </div>
+          </div>
+          <div class="overview-col" onclick="switchTab('day2')">
+            <div class="overview-col-header">
+              <div class="overview-col-date">1/7 목</div>
+              <div class="overview-col-day">Day 2</div>
+            </div>
+            <div class="overview-col-body">
+              <div class="overview-col-tag"><span class="tag-region tag-vegas">Vegas</span></div>
+              <ul class="overview-events">
+                <li>Vegas 자유관광</li>
+                <li>핫앤쥬시</li>
+                <li>Sphere 공연</li>
+              </ul>
+            </div>
+          </div>
+          <div class="overview-col" onclick="switchTab('day3')">
+            <div class="overview-col-header">
+              <div class="overview-col-date">1/8 금</div>
+              <div class="overview-col-day">Day 3</div>
+            </div>
+            <div class="overview-col-body">
+              <div class="overview-col-tag"><span class="tag-region tag-tour">Tour</span></div>
+              <ul class="overview-events">
+                <li>투어 픽업</li>
+                <li>자이언 캐년</li>
+                <li>브라이스 캐년</li>
+              </ul>
+            </div>
+          </div>
+          <div class="overview-col" onclick="switchTab('day4')">
+            <div class="overview-col-header">
+              <div class="overview-col-date">1/9 토</div>
+              <div class="overview-col-day">Day 4</div>
+            </div>
+            <div class="overview-col-body">
+              <div class="overview-col-tag"><span class="tag-region tag-tour">Tour</span></div>
+              <ul class="overview-events">
+                <li>파웰 호수</li>
+                <li>홀스슈 밴드</li>
+                <li>그랜드 캐년</li>
+                <li>Vegas 밤구경</li>
+              </ul>
+            </div>
+          </div>
+          <div class="overview-col" onclick="switchTab('day5')">
+            <div class="overview-col-header">
+              <div class="overview-col-date">1/10 일</div>
+              <div class="overview-col-day">Day 5</div>
+            </div>
+            <div class="overview-col-body">
+              <div class="overview-col-tag"><span class="tag-region tag-la">LA</span></div>
+              <ul class="overview-events">
+                <li>Vegas 오전관광</li>
+                <li>LA 이동</li>
+              </ul>
+            </div>
+          </div>
+          <!-- Row 2 -->
+          <div class="overview-row-break"></div>
+          <div class="overview-col" onclick="switchTab('day6')">
+            <div class="overview-col-header">
+              <div class="overview-col-date">1/11 월</div>
+              <div class="overview-col-day">Day 6</div>
+            </div>
+            <div class="overview-col-body">
+              <div class="overview-col-tag"><span class="tag-region tag-la">LA</span></div>
+              <ul class="overview-events">
+                <li>디즈니랜드</li>
+              </ul>
+            </div>
+          </div>
+          <div class="overview-col" onclick="switchTab('day7')">
+            <div class="overview-col-header">
+              <div class="overview-col-date">1/12 화</div>
+              <div class="overview-col-day">Day 7</div>
+            </div>
+            <div class="overview-col-body">
+              <div class="overview-col-tag"><span class="tag-region tag-la">LA</span></div>
+              <ul class="overview-events">
+                <li>LA 자유관광</li>
+                <li>혜원 출국</li>
+              </ul>
+            </div>
+          </div>
+          <div class="overview-col" onclick="switchTab('day8')">
+            <div class="overview-col-header">
+              <div class="overview-col-date">1/13 수</div>
+              <div class="overview-col-day">Day 8</div>
+            </div>
+            <div class="overview-col-body">
+              <div class="overview-col-tag"><span class="tag-region tag-la">LA</span></div>
+              <ul class="overview-events">
+                <li>LA 자유관광</li>
+              </ul>
+            </div>
+          </div>
+          <div class="overview-col" onclick="switchTab('day9')">
+            <div class="overview-col-header">
+              <div class="overview-col-date">1/14 목</div>
+              <div class="overview-col-day">Day 9</div>
+            </div>
+            <div class="overview-col-body">
+              <ul class="overview-events">
+                <li>렌트카 반납</li>
+                <li>LA 출발</li>
+              </ul>
+            </div>
+          </div>
+          <div class="overview-col" style="border-right:none;">
+            <div class="overview-col-header">
+              <div class="overview-col-date">1/15 금</div>
+              <div class="overview-col-day">+1일</div>
+            </div>
+            <div class="overview-col-body">
+              <ul class="overview-events">
+                <li>인천 도착</li>
+              </ul>
+            </div>
+          </div>
         </div>
-        <div class="overview-cell" onclick="switchTab('day2')">
-          <div class="overview-cell-day">Day 2</div>
-          <div class="overview-cell-date">1/7</div>
-          <span class="tag-region tag-vegas">Vegas</span>
-          <div class="overview-cell-title">라스베가스<br>자유관광</div>
-        </div>
-        <div class="overview-cell" onclick="switchTab('day3')">
-          <div class="overview-cell-day">Day 3</div>
-          <div class="overview-cell-date">1/8</div>
-          <span class="tag-region tag-tour">Tour</span>
-          <div class="overview-cell-title">캐년 투어<br>1일차</div>
-        </div>
-        <div class="overview-cell" onclick="switchTab('day4')">
-          <div class="overview-cell-day">Day 4</div>
-          <div class="overview-cell-date">1/9</div>
-          <span class="tag-region tag-tour">Tour</span>
-          <div class="overview-cell-title">캐년 투어<br>2일차</div>
-        </div>
-        <div class="overview-cell" onclick="switchTab('day5')">
-          <div class="overview-cell-day">Day 5</div>
-          <div class="overview-cell-date">1/10</div>
-          <span class="tag-region tag-la">LA</span>
-          <div class="overview-cell-title">LA로<br>이동</div>
-        </div>
-        <div class="overview-cell" onclick="switchTab('day6')">
-          <div class="overview-cell-day">Day 6</div>
-          <div class="overview-cell-date">1/11</div>
-          <span class="tag-region tag-la">LA</span>
-          <div class="overview-cell-title">디즈니<br>랜드</div>
-        </div>
-        <div class="overview-cell" onclick="switchTab('day7')">
-          <div class="overview-cell-day">Day 7</div>
-          <div class="overview-cell-date">1/12</div>
-          <span class="tag-region tag-la">LA</span>
-          <div class="overview-cell-title">LA<br>자유관광</div>
-        </div>
-        <div class="overview-cell" onclick="switchTab('day8')">
-          <div class="overview-cell-day">Day 8</div>
-          <div class="overview-cell-date">1/13</div>
-          <span class="tag-region tag-la">LA</span>
-          <div class="overview-cell-title">LA<br>자유관광</div>
-        </div>
-        <div class="overview-cell" onclick="switchTab('day9')">
-          <div class="overview-cell-day">Day 9</div>
-          <div class="overview-cell-date">1/14</div>
-          <div class="overview-cell-title">귀국</div>
-        </div>
-        <div style="border-bottom:none;"></div>
       </div>
     </div>
 
