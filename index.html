@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>우리가족 미국여행</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #FFFFFF;
+      --text: #111111;
+      --text-mid: #555555;
+      --text-light: #888888;
+      --text-lighter: #AAAAAA;
+      --border: #E0E0E0;
+      --border-light: #F0F0F0;
+      --vegas: #D35400;
+      --la: #2471A3;
+      --tour: #1E8449;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    .header {
+      padding: 48px 24px 60px;
+      text-align: center;
+    }
+    .header-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+
+    .tab-nav-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      margin-top: -20px;
+    }
+    .tab-nav {
+      display: flex;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 0 4px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .tab-nav::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 10px 11px 8px;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      font-family: inherit;
+      text-align: center;
+      min-width: 52px;
+    }
+    .tab-btn .tab-date {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-light);
+      line-height: 1.3;
+    }
+    .tab-btn .tab-day {
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--text-lighter);
+      line-height: 1.3;
+      margin-top: 1px;
+    }
+    .tab-btn.active { border-bottom-color: var(--text); }
+    .tab-btn.active .tab-date { color: var(--text); font-weight: 700; }
+    .tab-btn.active .tab-day { color: var(--text-mid); font-weight: 500; }
+    .tab-btn.tab-main { padding: 14px 14px 11px; }
+    .tab-btn.tab-main .tab-date { font-size: 13px; line-height: 1.8; }
+
+    .content {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+    .tab-content { display: none; animation: fadeIn 0.25s ease; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── Section Label ─── */
+    .section-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+    .section-gap { margin-top: 24px; }
+
+    /* ─── Overview Grid ─── */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .overview-cell {
+      padding: 12px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.15s;
+      border-right: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .overview-cell:nth-child(5n) { border-right: none; }
+    .overview-cell:nth-child(n+6) { border-bottom: none; }
+    .overview-cell:last-child { border-bottom: none; }
+    .overview-cell:active { background: #F5F5F5; }
+    .overview-cell-day {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-lighter);
+      line-height: 1;
+    }
+    .overview-cell-date {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .overview-cell-title {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-mid);
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    /* ─── Region Tags (Overview) ─── */
+    .tag-region {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .tag-vegas { background: #FDEBD0; color: var(--vegas); }
+    .tag-la { background: #D4E6F1; color: var(--la); }
+    .tag-tour { background: #D5F5E3; color: var(--tour); }
+
+    /* ─── Flight Table ─── */
+    .flight-table {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .flight-section-header {
+      background: #F5F5F5;
+      padding: 7px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-mid);
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.3px;
+    }
+    .flight-row {
+      display: flex;
+      align-items: stretch;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .flight-row:last-child { border-bottom: none; }
+    .flight-col-route {
+      width: 40%;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      border-right: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+    }
+    .flight-col-time {
+      width: 32%;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      border-right: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+    }
+    .flight-col-info {
+      width: 28%;
+      padding: 9px 12px;
+      font-size: 11px;
+      color: var(--text-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1px;
+    }
+    .flight-info-code {
+      font-weight: 600;
+      color: var(--text-mid);
+    }
+
+    /* ─── Schedule Table (Daily) ─── */
+    .schedule-table {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .schedule-row {
+      display: flex;
+      align-items: stretch;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .schedule-row:last-child { border-bottom: none; }
+    .schedule-time {
+      width: 72px;
+      flex-shrink: 0;
+      padding: 13px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-light);
+      background: #FAFAFA;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.4;
+      border-right: 1px solid var(--border-light);
+    }
+    .schedule-body {
+      flex: 1;
+      padding: 13px 16px;
+      min-width: 0;
+    }
+    .schedule-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .schedule-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .schedule-tag {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .stag-move { background: #D4E6F1; color: #1A5276; }
+    .stag-food { background: #FEF3C7; color: #B45309; }
+    .stag-sight { background: #D5F5E3; color: #196F3D; }
+    .stag-stay { background: #E8DAEF; color: #6C3483; }
+    .stag-flight { background: #D6EAF8; color: #1B4F72; }
+    .stag-activity { background: #FADBD8; color: #922B21; }
+    .stag-shop { background: #FDEBD0; color: #AF601A; }
+    .schedule-desc {
+      font-size: 12px;
+      color: var(--text-light);
+      line-height: 1.6;
+      margin-top: 4px;
+    }
+
+    /* ─── Day Header ─── */
+    .day-header { margin-bottom: 16px; }
+    .day-header-date {
+      font-size: 12px;
+      color: var(--text-light);
+      font-weight: 600;
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
+    .day-header-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .day-note {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-mid);
+      line-height: 1.5;
+    }
+    .day-note-title { font-weight: 600; margin-bottom: 2px; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-title">우리가족 미국여행</div>
+  </div>
+
+  <div class="tab-nav-wrapper">
+    <div class="tab-nav" id="tabNav">
+      <button class="tab-btn tab-main active" data-tab="main">
+        <div class="tab-date">전체일정</div>
+      </button>
+      <button class="tab-btn" data-tab="day1">
+        <div class="tab-date">1/6(수)</div>
+        <div class="tab-day">Day 1</div>
+      </button>
+      <button class="tab-btn" data-tab="day2">
+        <div class="tab-date">1/7(목)</div>
+        <div class="tab-day">Day 2</div>
+      </button>
+      <button class="tab-btn" data-tab="day3">
+        <div class="tab-date">1/8(금)</div>
+        <div class="tab-day">Day 3</div>
+      </button>
+      <button class="tab-btn" data-tab="day4">
+        <div class="tab-date">1/9(토)</div>
+        <div class="tab-day">Day 4</div>
+      </button>
+      <button class="tab-btn" data-tab="day5">
+        <div class="tab-date">1/10(일)</div>
+        <div class="tab-day">Day 5</div>
+      </button>
+      <button class="tab-btn" data-tab="day6">
+        <div class="tab-date">1/11(월)</div>
+        <div class="tab-day">Day 6</div>
+      </button>
+      <button class="tab-btn" data-tab="day7">
+        <div class="tab-date">1/12(화)</div>
+        <div class="tab-day">Day 7</div>
+      </button>
+      <button class="tab-btn" data-tab="day8">
+        <div class="tab-date">1/13(수)</div>
+        <div class="tab-day">Day 8</div>
+      </button>
+      <button class="tab-btn" data-tab="day9">
+        <div class="tab-date">1/14(목)</div>
+        <div class="tab-day">Day 9</div>
+      </button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ═══════════ MAIN TAB ═══════════ -->
+    <div class="tab-content active" id="tab-main">
+
+      <!-- Flight Info -->
+      <div class="section-label">비행기 정보 · Air Canada · 예약번호 BON8IJ</div>
+      <div class="flight-table">
+        <div class="flight-section-header">출국 · 1월 6일 (수)</div>
+        <div class="flight-row">
+          <div class="flight-col-route">인천 → 밴쿠버</div>
+          <div class="flight-col-time">18:55 → 12:45</div>
+          <div class="flight-col-info">
+            <span class="flight-info-code">AC 64 · 9시간 50분</span>
+            <span>Boeing 787-9 · T1→TM</span>
+          </div>
+        </div>
+        <div class="flight-row">
+          <div class="flight-col-route">밴쿠버 환승</div>
+          <div class="flight-col-time">1시간 55분 대기</div>
+          <div class="flight-col-info">
+            <span class="flight-info-code">YVR 터미널 M</span>
+          </div>
+        </div>
+        <div class="flight-row">
+          <div class="flight-col-route">밴쿠버 → LA</div>
+          <div class="flight-col-time">14:40 → 16:41</div>
+          <div class="flight-col-info">
+            <span class="flight-info-code">AC 554 · 3시간 1분</span>
+            <span>A220-300 · TM→T6</span>
+          </div>
+        </div>
+        <div class="flight-section-header">귀국 · 1월 14일 (목)</div>
+        <div class="flight-row">
+          <div class="flight-col-route">LA → 밴쿠버</div>
+          <div class="flight-col-time">07:20 → 11:23</div>
+          <div class="flight-col-info">
+            <span class="flight-info-code">AC 551 · 3시간 3분</span>
+            <span>A321-200 · T6→TM</span>
+          </div>
+        </div>
+        <div class="flight-row">
+          <div class="flight-col-route">밴쿠버 환승</div>
+          <div class="flight-col-time">1시간 57분 대기</div>
+          <div class="flight-col-info">
+            <span class="flight-info-code">YVR 터미널 M</span>
+          </div>
+        </div>
+        <div class="flight-row">
+          <div class="flight-col-route">밴쿠버 → 인천</div>
+          <div class="flight-col-time">13:20 → 17:10+1</div>
+          <div class="flight-col-info">
+            <span class="flight-info-code">AC 63 · 11시간 50분</span>
+            <span>Boeing 787-9 · TM→T1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schedule Overview -->
+      <div class="section-label section-gap">일정 요약</div>
+      <div class="overview-grid">
+        <div class="overview-cell" onclick="switchTab('day1')">
+          <div class="overview-cell-day">Day 1</div>
+          <div class="overview-cell-date">1/6</div>
+          <span class="tag-region tag-vegas">Vegas</span>
+          <div class="overview-cell-title">LA 도착<br>Vegas 이동</div>
+        </div>
+        <div class="overview-cell" onclick="switchTab('day2')">
+          <div class="overview-cell-day">Day 2</div>
+          <div class="overview-cell-date">1/7</div>
+          <span class="tag-region tag-vegas">Vegas</span>
+          <div class="overview-cell-title">라스베가스<br>자유관광</div>
+        </div>
+        <div class="overview-cell" onclick="switchTab('day3')">
+          <div class="overview-cell-day">Day 3</div>
+          <div class="overview-cell-date">1/8</div>
+          <span class="tag-region tag-tour">Tour</span>
+          <div class="overview-cell-title">캐년 투어<br>1일차</div>
+        </div>
+        <div class="overview-cell" onclick="switchTab('day4')">
+          <div class="overview-cell-day">Day 4</div>
+          <div class="overview-cell-date">1/9</div>
+          <span class="tag-region tag-tour">Tour</span>
+          <div class="overview-cell-title">캐년 투어<br>2일차</div>
+        </div>
+        <div class="overview-cell" onclick="switchTab('day5')">
+          <div class="overview-cell-day">Day 5</div>
+          <div class="overview-cell-date">1/10</div>
+          <span class="tag-region tag-la">LA</span>
+          <div class="overview-cell-title">LA로<br>이동</div>
+        </div>
+        <div class="overview-cell" onclick="switchTab('day6')">
+          <div class="overview-cell-day">Day 6</div>
+          <div class="overview-cell-date">1/11</div>
+          <span class="tag-region tag-la">LA</span>
+          <div class="overview-cell-title">디즈니<br>랜드</div>
+        </div>
+        <div class="overview-cell" onclick="switchTab('day7')">
+          <div class="overview-cell-day">Day 7</div>
+          <div class="overview-cell-date">1/12</div>
+          <span class="tag-region tag-la">LA</span>
+          <div class="overview-cell-title">LA<br>자유관광</div>
+        </div>
+        <div class="overview-cell" onclick="switchTab('day8')">
+          <div class="overview-cell-day">Day 8</div>
+          <div class="overview-cell-date">1/13</div>
+          <span class="tag-region tag-la">LA</span>
+          <div class="overview-cell-title">LA<br>자유관광</div>
+        </div>
+        <div class="overview-cell" onclick="switchTab('day9')">
+          <div class="overview-cell-day">Day 9</div>
+          <div class="overview-cell-date">1/14</div>
+          <div class="overview-cell-title">귀국</div>
+        </div>
+        <div style="border-bottom:none;"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════ DAY 1 ═══════════ -->
+    <div class="tab-content" id="tab-day1">
+      <div class="day-header">
+        <div class="day-header-date">DAY 1 · 1월 6일 (수)</div>
+        <div class="day-header-title">LA 도착, 라스베가스 이동</div>
+      </div>
+      <div class="schedule-table">
+        <div class="schedule-row">
+          <div class="schedule-time">18:55<br><span style="font-size:10px;font-weight:400;color:var(--text-lighter);">한국시간</span></div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">인천공항 출국</div>
+              <span class="schedule-tag stag-flight">비행</span>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">경유</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">캐나다 환승</div>
+              <span class="schedule-tag stag-flight">비행</span>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">16:41<br><span style="font-size:10px;font-weight:400;color:var(--text-lighter);">미국시간</span></div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">LA 공항 도착 (T6)</div>
+              <span class="schedule-tag stag-flight">비행</span>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오후 5:00</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">렌터카 구역으로 이동</div>
+              <span class="schedule-tag stag-move">이동</span>
+            </div>
+            <div class="schedule-desc">Ground Transportation → Rental Cars → Hertz 따라 이동</div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오후 5:30</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">허츠 렌터카 픽업</div>
+              <span class="schedule-tag stag-move">이동</span>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오후 6:00</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">라스베가스 이동 시작</div>
+              <span class="schedule-tag stag-move">이동</span>
+            </div>
+            <div class="schedule-desc">
+              LA 공항 → Barstow 아울렛 (1시간 50분)<br>
+              Barstow 근처 저녁식사 (In-N-Out 또는 Chipotle)<br>
+              Barstow 아울렛 → 라스베가스 (2시간 10분)
+            </div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오후 11:00</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">라스베가스 도착</div>
+              <span class="schedule-tag stag-stay">숙소</span>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오후 11:30</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">호텔 체크인</div>
+              <span class="schedule-tag stag-stay">숙소</span>
+            </div>
+            <div class="schedule-desc">
+              Club Wyndham Desert Blue<br>
+              3200 W Twain Ave, Las Vegas, NV 89103
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ DAY 2 ═══════════ -->
+    <div class="tab-content" id="tab-day2">
+      <div class="day-header">
+        <div class="day-header-date">DAY 2 · 1월 7일 (목)</div>
+        <div class="day-header-title">라스베가스 자유관광</div>
+      </div>
+      <div class="schedule-table">
+        <div class="schedule-row">
+          <div class="schedule-time">종일</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">라스베가스 구경</div>
+              <span class="schedule-tag stag-sight">관광</span>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">저녁</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">핫앤쥬시 (Hot N Juicy)</div>
+              <span class="schedule-tag stag-food">식사</span>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오후 8:00</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">Sphere 공연</div>
+              <span class="schedule-tag stag-activity">공연</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ DAY 3 ═══════════ -->
+    <div class="tab-content" id="tab-day3">
+      <div class="day-header">
+        <div class="day-header-date">DAY 3 · 1월 8일 (금)</div>
+        <div class="day-header-title">캐년 투어 1일차</div>
+      </div>
+      <div class="schedule-table">
+        <div class="schedule-row">
+          <div class="schedule-time">오전 6:30</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">투어 픽업</div>
+              <span class="schedule-tag stag-move">이동</span>
+            </div>
+            <div class="schedule-desc">짐과 차량 보관 확인 필요</div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오전 8:00</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">아침식사</div>
+              <span class="schedule-tag stag-food">식사</span>
+            </div>
+            <div class="schedule-desc">40분</div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오후 12:00</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">자이언 캐년</div>
+              <span class="schedule-tag stag-sight">관광</span>
+            </div>
+            <div class="schedule-desc">1시간 감상</div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오후 1:00</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">점심식사</div>
+              <span class="schedule-tag stag-food">식사</span>
+            </div>
+            <div class="schedule-desc">40분</div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오후 3:00</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">브라이스 캐년</div>
+              <span class="schedule-tag stag-sight">관광</span>
+            </div>
+            <div class="schedule-desc">1시간 트래킹</div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오후 6:00</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">마트 쇼핑</div>
+              <span class="schedule-tag stag-shop">쇼핑</span>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오후 7:00</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">숙소 도착 & 저녁식사</div>
+              <span class="schedule-tag stag-stay">숙소</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="day-note">
+        <div class="day-note-title">참고</div>
+        점심식사는 투어 비용에 미포함
+      </div>
+    </div>
+
+    <!-- ═══════════ DAY 4 ═══════════ -->
+    <div class="tab-content" id="tab-day4">
+      <div class="day-header">
+        <div class="day-header-date">DAY 4 · 1월 9일 (토)</div>
+        <div class="day-header-title">캐년 투어 2일차</div>
+      </div>
+      <div class="schedule-table">
+        <div class="schedule-row">
+          <div class="schedule-time">오전 6:00</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">아침식사</div>
+              <span class="schedule-tag stag-food">식사</span>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오전 6:40</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">파웰 호수</div>
+              <span class="schedule-tag stag-sight">관광</span>
+            </div>
+            <div class="schedule-desc">20분 감상</div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오전 7:10</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">비디 더 아치</div>
+              <span class="schedule-tag stag-sight">관광</span>
+            </div>
+            <div class="schedule-desc">20분 감상</div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오전 7:40</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">홀스슈 밴드</div>
+              <span class="schedule-tag stag-sight">관광</span>
+            </div>
+            <div class="schedule-desc">50분 감상</div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오전 8:45</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">브라이스 캐년</div>
+              <span class="schedule-tag stag-sight">관광</span>
+            </div>
+            <div class="schedule-desc">1시간 감상</div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오전 11:30</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">점심식사</div>
+              <span class="schedule-tag stag-food">식사</span>
+            </div>
+            <div class="schedule-desc">40분</div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오후 1:30</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">그랜드 캐년</div>
+              <span class="schedule-tag stag-sight">관광</span>
+            </div>
+            <div class="schedule-desc">90분 감상</div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오후 4:30</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">루트 99</div>
+              <span class="schedule-tag stag-sight">관광</span>
+            </div>
+            <div class="schedule-desc">20분 감상</div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오후 7:30</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">라스베가스 도착</div>
+              <span class="schedule-tag stag-move">이동</span>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">밤</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">라스베가스 밤 구경</div>
+              <span class="schedule-tag stag-sight">관광</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="day-note">
+        <div class="day-note-title">참고</div>
+        점심식사는 투어 비용에 미포함
+      </div>
+    </div>
+
+    <!-- ═══════════ DAY 5 ═══════════ -->
+    <div class="tab-content" id="tab-day5">
+      <div class="day-header">
+        <div class="day-header-date">DAY 5 · 1월 10일 (일)</div>
+        <div class="day-header-title">LA로 이동</div>
+      </div>
+      <div class="schedule-table">
+        <div class="schedule-row">
+          <div class="schedule-time">오전</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">라스베가스 오전 구경</div>
+              <span class="schedule-tag stag-sight">관광</span>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오후 4:00</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">LA로 출발</div>
+              <span class="schedule-tag stag-move">이동</span>
+            </div>
+            <div class="schedule-desc">라스베가스 → LA (약 4시간)</div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오후 8:00</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">LA 도착 & 호텔 체크인</div>
+              <span class="schedule-tag stag-stay">숙소</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ DAY 6 ═══════════ -->
+    <div class="tab-content" id="tab-day6">
+      <div class="day-header">
+        <div class="day-header-date">DAY 6 · 1월 11일 (월)</div>
+        <div class="day-header-title">디즈니랜드</div>
+      </div>
+      <div class="schedule-table">
+        <div class="schedule-row">
+          <div class="schedule-time">오전 7:00</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">디즈니랜드 출발</div>
+              <span class="schedule-tag stag-move">이동</span>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">종일</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">디즈니랜드</div>
+              <span class="schedule-tag stag-activity">관광</span>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오후 10:00</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">호텔 도착</div>
+              <span class="schedule-tag stag-stay">숙소</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ DAY 7 ═══════════ -->
+    <div class="tab-content" id="tab-day7">
+      <div class="day-header">
+        <div class="day-header-date">DAY 7 · 1월 12일 (화)</div>
+        <div class="day-header-title">LA 자유관광</div>
+      </div>
+      <div class="schedule-table">
+        <div class="schedule-row">
+          <div class="schedule-time">종일</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">LA 구경</div>
+              <span class="schedule-tag stag-sight">관광</span>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오후 2:00</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">혜원 LA공항 이동</div>
+              <span class="schedule-tag stag-flight">비행</span>
+            </div>
+            <div class="schedule-desc">혜원 개별 출국</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ DAY 8 ═══════════ -->
+    <div class="tab-content" id="tab-day8">
+      <div class="day-header">
+        <div class="day-header-date">DAY 8 · 1월 13일 (수)</div>
+        <div class="day-header-title">LA 자유관광</div>
+      </div>
+      <div class="schedule-table">
+        <div class="schedule-row">
+          <div class="schedule-time">종일</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">LA 자유관광</div>
+              <span class="schedule-tag stag-sight">관광</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ DAY 9 ═══════════ -->
+    <div class="tab-content" id="tab-day9">
+      <div class="day-header">
+        <div class="day-header-date">DAY 9 · 1월 14일 (목)</div>
+        <div class="day-header-title">귀국</div>
+      </div>
+      <div class="schedule-table">
+        <div class="schedule-row">
+          <div class="schedule-time">오전 3:30</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">호텔 체크아웃</div>
+              <span class="schedule-tag stag-stay">숙소</span>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오전 4:30</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">렌트카 반납</div>
+              <span class="schedule-tag stag-move">이동</span>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">오전 7:20</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">LA 공항 출발</div>
+              <span class="schedule-tag stag-flight">비행</span>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">17:10<br><span style="font-size:10px;font-weight:400;color:var(--text-lighter);">1월 15일</span></div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">인천공항 도착 (T1)</div>
+              <span class="schedule-tag stag-flight">비행</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    function switchTab(tabId) {
+      tabBtns.forEach(btn => btn.classList.remove('active'));
+      tabContents.forEach(tc => tc.classList.remove('active'));
+
+      const targetBtn = document.querySelector(`[data-tab="${tabId}"]`);
+      const targetContent = document.getElementById(`tab-${tabId}`);
+
+      if (targetBtn) targetBtn.classList.add('active');
+      if (targetContent) targetContent.classList.add('active');
+
+      if (targetBtn) {
+        targetBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+
+      window.scrollTo({ top: document.querySelector('.tab-nav-wrapper').offsetTop, behavior: 'smooth' });
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchTab(btn.dataset.tab);
+      });
+    });
+  </script>
+</body>
+</html>
