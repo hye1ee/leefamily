@@ -329,6 +329,15 @@
       line-height: 1.5;
     }
     .day-note-title { font-weight: 600; margin-bottom: 2px; }
+
+    /* ─── Hotel Table Grouping ─── */
+    .schedule-row.hotel-group { border-bottom: 1px solid var(--border-light); }
+    .schedule-row.hotel-group-cont { border-bottom: 1px solid var(--border-light); }
+    .schedule-row.hotel-group-cont .schedule-time { border-top: 1px dashed var(--border-light); }
+    .schedule-row.hotel-group-last { }
+    .hotel-divider {
+      border-bottom: 1px solid var(--border);
+    }
   </style>
 </head>
 <body>
@@ -568,8 +577,8 @@
       <!-- Hotel Info -->
       <div class="section-label section-gap">숙소 정보</div>
       <div class="schedule-table">
-        <div class="schedule-row">
-          <div class="schedule-time">1/6~1/8<br><span style="font-size:10px;font-weight:400;color:var(--text-lighter);">2박</span></div>
+        <div class="schedule-row hotel-divider">
+          <div class="schedule-time">1/6</div>
           <div class="schedule-body">
             <div class="schedule-title-row">
               <div class="schedule-title">Club Wyndham Desert Blue</div>
@@ -578,8 +587,17 @@
             <div class="schedule-desc">3200 W Twain Ave, Las Vegas, NV 89103</div>
           </div>
         </div>
-        <div class="schedule-row">
-          <div class="schedule-time">1/8~1/9<br><span style="font-size:10px;font-weight:400;color:var(--text-lighter);">1박</span></div>
+        <div class="schedule-row hotel-divider">
+          <div class="schedule-time">1/7</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">Club Wyndham Desert Blue</div>
+              <span class="schedule-tag stag-stay" style="background:#FDEBD0;color:var(--vegas);">Vegas</span>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-row hotel-divider">
+          <div class="schedule-time">1/8</div>
           <div class="schedule-body">
             <div class="schedule-title-row">
               <div class="schedule-title">투어 숙소</div>
@@ -588,8 +606,8 @@
             <div class="schedule-desc">투어 제공</div>
           </div>
         </div>
-        <div class="schedule-row">
-          <div class="schedule-time">1/9~1/10<br><span style="font-size:10px;font-weight:400;color:var(--text-lighter);">1박</span></div>
+        <div class="schedule-row hotel-divider">
+          <div class="schedule-time">1/9</div>
           <div class="schedule-body">
             <div class="schedule-title-row">
               <div class="schedule-title">The Carriage House</div>
@@ -598,14 +616,41 @@
             <div class="schedule-desc">105 East Harmon Ave, The Strip, Las Vegas</div>
           </div>
         </div>
-        <div class="schedule-row">
-          <div class="schedule-time">1/10~1/14<br><span style="font-size:10px;font-weight:400;color:var(--text-lighter);">4박</span></div>
+        <div class="schedule-row hotel-divider">
+          <div class="schedule-time">1/10</div>
           <div class="schedule-body">
             <div class="schedule-title-row">
               <div class="schedule-title">Omni Los Angeles Hotel</div>
               <span class="schedule-tag stag-stay" style="background:#D4E6F1;color:var(--la);">LA</span>
             </div>
             <div class="schedule-desc">251 S Olive St, Los Angeles</div>
+          </div>
+        </div>
+        <div class="schedule-row hotel-divider">
+          <div class="schedule-time">1/11</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title">Omni Los Angeles Hotel</div>
+              <span class="schedule-tag stag-stay" style="background:#D4E6F1;color:var(--la);">LA</span>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-row hotel-divider">
+          <div class="schedule-time">1/12</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title"></div>
+              <span class="schedule-tag stag-stay" style="background:#D4E6F1;color:var(--la);">LA</span>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">1/13</div>
+          <div class="schedule-body">
+            <div class="schedule-title-row">
+              <div class="schedule-title"></div>
+              <span class="schedule-tag stag-stay" style="background:#D4E6F1;color:var(--la);">LA</span>
+            </div>
           </div>
         </div>
       </div>
